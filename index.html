@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misleading Words in Japanese</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f8f9fa;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .misunderstanding {
+            color: #d9534f;
+        }
+        .actual {
+            color: #5cb85c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>🇯🇵 Misleading Words in Japanese</h1>
+    <p>日本語の「初見殺し」（誤解されやすい語）コレクション</p>
+
+    <table id="words-table">
+        <thead>
+            <tr>
+                <th>単語 (Term)</th>
+                <th>よくある誤解 (Common Misunderstanding)</th>
+                <th>本来の意味 (Actual Meaning)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Data will be inserted here -->
+        </tbody>
+    </table>
+
+    <script>
+        fetch('words.json')
+            .then(response => response.json())
+            .then(data => {
+                const tbody = document.querySelector('#words-table tbody');
+                data.forEach(item => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td><strong>${item.term}</strong></td>
+                        <td class="misunderstanding">${item.common_misunderstanding}</td>
+                        <td class="actual">${item.actual_meaning}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            })
+            .catch(error => console.error('Error loading data:', error));
+    </script>
+</body>
+</html>
+
